@@ -1,0 +1,60 @@
+@mixin clearfix {
+  &::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}
+
+@mixin absCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+//MEDIA QUERIES
+
+// 0 - 450 px: Phone
+//450px - 750px: Big-phone
+// 750px - 1050 px: Ipad in portait
+// 1050px - 1300px: Tablet in ladnscape
+//1300px - 1800px is where the normal style applies
+//1800px + - Desktop
+
+//phone / big-phone / tab-port / tab-land / desk
+
+//ORDER: base + typography > general layout + grid > page layout > components
+
+@mixin respond($breakpoint) {
+  @if $breakpoint == phone {
+    @media only screen and (max-width: 29em) {
+      //450px/16px
+      @content;
+    }
+  }
+  @if $breakpoint == big-phone {
+    @media only screen and (max-width: 47em) {
+      //750px/16px
+      @content;
+    }
+  }
+  @if $breakpoint == tab-port {
+    @media only screen and (max-width: 66em) {
+      //1050px/16px
+      @content;
+    }
+  }
+  @if $breakpoint == tab-land {
+    @media only screen and (max-width: 82em) {
+      //1300px/16px
+      @content;
+    }
+  }
+  @if $breakpoint == desk {
+    @media only screen and (min-width: 112.5em) {
+      //1800px/16px
+      @content;
+    }
+  }
+}

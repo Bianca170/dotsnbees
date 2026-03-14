@@ -1,0 +1,82 @@
+.footer {
+  padding: 10rem 0;
+  font-size: 1.4rem;
+
+  @include respond(tab-port) {
+    padding: 8rem 0;
+  }
+
+  &__logo-box {
+    text-align: center;
+    margin-bottom: 8rem;
+
+    @include respond(tab-port) {
+      margin-bottom: 6rem;
+    }
+  }
+
+  &__logo {
+    width: 15rem;
+    height: auto;
+  }
+
+  &__navigation {
+    border-top: 1px solid $color-tertiary-light;
+    padding-top: 2rem;
+    display: inline-block;
+
+    @include respond(tab-port) {
+      width: 100%;
+      text-align: center;
+    }
+  }
+
+  &__list {
+    list-style: none;
+  }
+
+  &__item {
+    display: inline-block;
+    &:not(:last-child) {
+      margin-right: 1.5rem;
+    }
+  }
+
+  &__link {
+    &:link,
+    &:visited {
+      color: $color-grey-dark;
+
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 550;
+      transition: all 0.2s;
+    }
+
+    &:hover,
+    &:active {
+      color: $color-primary;
+      transform: translateY(-0.3rem);
+
+      &::after {
+        transform: scaleX(1.4) scaleY(1.6);
+        opacity: 0;
+      }
+    }
+  }
+
+  &__copyright {
+    color: $color-grey-dark;
+    border-top: 1px solid $color-tertiary-light;
+    padding-top: 2rem;
+    width: 80%;
+    float: right;
+    letter-spacing: 0.2rem;
+
+    @include respond(tab-port) {
+      width: 100%;
+      padding: 3rem;
+      // float: none;
+    }
+  }
+}
